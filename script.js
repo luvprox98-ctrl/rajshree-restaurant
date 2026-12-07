@@ -54,7 +54,7 @@ function draw(){
  const k=Object.keys(C).filter(n=>C[n]>0),t=k.reduce((s,n)=>s+pr(n)*C[n],0);
  $('#cn').textContent=k.reduce((s,n)=>s+C[n],0);
  const m=encodeURIComponent('Hello Rajshree, I would like to order:\n'+k.map(n=>`${C[n]} x ${n}`).join('\n')+`\nTotal: ₹${t}`);
- $('#cart').innerHTML=`<button class="btn alt" data-x="1" style="float:right;padding:4px 12px">Close</button><h3>Your order</h3>`+(k.length?k.map(n=>`<div class="line"><span>${n}<br><small>₹${pr(n)} each</small></span><span class="q"><button data-m="${n}" aria-label="Remove one">−</button> ${C[n]} <button data-p="${n}" aria-label="Add one">+</button></span></div>`).join('')+`<h3 style="margin:16px 0">Total ₹${t}</h3><a class="btn" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${m}">Send order on WhatsApp</a>`:'<p style="margin-top:14px">Nothing here yet. Add a dish from the menu.</p>');
+ $('#cart').innerHTML=`<button class="btn alt" data-x="1" style="float:right;padding:4px 12px">Close</button><h3>Your order</h3>`+(k.length?k.map(n=>`<div class="line"><span>${n}<br><small>₹${pr(n)} each</small></span><span class="q"><button data-m="${n}" aria-label="Remove one">−</button> ${C[n]} <button data-p="${n}" aria-label="Add one">+</button></span></div>`).join('')+`<h3 style="margin:16px 0">Total ₹${t}</h3><a class="btn" style="position:relative;top:-10px" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${m}">Send order on WhatsApp</a>`:'<p style="margin-top:14px">Nothing here yet. Add a dish from the menu.</p>');
 }
 document.addEventListener('click',e=>{const t=e.target,d=t.dataset,k=d.n||d.p;
  if(k){C[k]=(C[k]||0)+1;if(d.n){t.textContent='Added';setTimeout(()=>t.textContent='Add',900)}}
