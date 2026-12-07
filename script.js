@@ -1,5 +1,5 @@
 (()=>{
-const WA='919876543210'; // CHANGE: your WhatsApp number (country code + number, no + or spaces)
+const WA='919131142099'; // CHANGE: your WhatsApp number (country code + number, no + or spaces)
 const $=s=>document.querySelector(s),pg=(location.pathname.split('/').pop()||'index').replace('.html','');
 const M=`Starters|Paneer Tikka|Char-grilled cottage cheese in a spiced hung-curd marinade|260|1|🧀
 Starters|Hara Bhara Kebab|Spinach and green-pea patties, pan-seared|220|1|🥬
